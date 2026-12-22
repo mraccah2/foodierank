@@ -43,7 +43,7 @@ const FOOD_TYPES = new Set([
   'deli',
   'delicatessen',
   // Markets and producers are kept deliberately. They are not restaurants,
-  // but they are somewhere Moshik goes *to eat* — Marché Bastille, an oyster
+  // but they are somewhere people go *to eat* — a street market, an oyster
   // farm — and dropping them is irreversible, since the importer now filters
   // the same way. Keeping a questionable place costs one skippable
   // suggestion; deleting a wanted one loses it for good.

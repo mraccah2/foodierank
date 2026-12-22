@@ -474,14 +474,13 @@ class RestaurantService implements PhotoSource {
   /// The first ring. 500 m, not 1 km, because the dense case is the common one
   /// and a city block has far more than 20 restaurants inside 500 m — a 1 km
   /// first ring bought a wider net than [_targetCount] ever needed and pulled
-  /// in places a user would not walk to when better ones sat closer. Moshik,
-  /// 2026-08-21: *"we should only get 20 results - and use a widening perimiter
-  /// beginning with 500m (for urban density) and expanding only if needed."*
+  /// in places a user would not walk to when better ones sat closer. So:
+  /// 20 results, a first ring of 500 m, and wider rings only if needed.
   ///
   /// This costs nothing in the urban case (still one round, still
   /// [_sectorsPerSide]² requests) and buys tighter, more walkable results. It
   /// only adds a round where 500 m genuinely is not enough, which is exactly
-  /// the "expanding only if needed" half of the instruction.
+  /// the "only if needed" half of the rule.
   static const double _initialRadius = 500; // start 500m — urban density
   static const double _radiusGrowth = 2.0; // double the search radius each round
   static const double _emptyRoundGrowth = 4.0; // step out harder over empty country
@@ -1034,8 +1033,8 @@ class RestaurantService implements PhotoSource {
 
   Map<String, dynamic>? _mapPlace(
       Map<String, dynamic> place, List<String>? targetPriceLevels) {
-    // Google's `priceLevels` filter is loose: a $–$$ search in Jaffa still
-    // returns Beit Kandinof, which it tags PRICE_LEVEL_EXPENSIVE. So the
+    // Google's `priceLevels` filter is loose: a $–$$ search can still
+    // return a place that it tags PRICE_LEVEL_EXPENSIVE. So the
     // filter is enforced here too. A place with no price level passes only
     // when the search asked for UNSPECIFIED. An unfiltered search (every
     // level) keeps everything, PRICE_LEVEL_FREE included.

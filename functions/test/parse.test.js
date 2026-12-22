@@ -38,17 +38,17 @@ test('"Favorite places" is the real export name and maps to loved', () => {
 });
 
 test('a description line above the header does not shift the columns', () => {
-  // Real export: an "Iceland Trip" list began with a free-text plan name,
-  // which the parser adopted as column names.
+  // A list can begin with a free-text plan name, which the parser would
+  // otherwise adopt as column names.
   const csv =
-    "Aakash & Omri's Iceland Plan\n" +
+    "Ann & Ben's food plan\n" +
     'Title,Note,URL,Tags,Comment\n' +
-    'Braud og Co,cinnamon buns,https://maps.google.com/?q=x,bakery,\n';
+    'Example Bakery,cinnamon buns,https://maps.google.com/?q=x,bakery,\n';
 
   const places = parseSavedListCsv(csv, 'Want to go');
 
   assert.strictEqual(places.length, 1);
-  assert.strictEqual(places[0].name, 'Braud og Co');
+  assert.strictEqual(places[0].name, 'Example Bakery');
   assert.match(places[0].note, /cinnamon buns/);
 });
 

@@ -273,8 +273,8 @@ export function parseSavedListCsv(
 /**
  * Drop anything above the real header row.
  *
- * Some list exports carry a free-text description first — an "Iceland Trip"
- * list began with "Aakash & Omri's Iceland Plan" — which the CSV parser
+ * Some list exports carry a free-text description first — a list
+ * can begin with "Ann & Ben's food plan" — which the CSV parser
  * otherwise adopts as the column names, silently mapping every field wrong.
  * Scan for the line that actually looks like Takeout's header and start there.
  */

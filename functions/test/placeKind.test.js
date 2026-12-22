@@ -40,7 +40,7 @@ test('a temporarily closed restaurant is kept', () => {
 });
 
 test('markets and producers are kept on purpose', () => {
-  // Not restaurants, but places Moshik goes to eat — Marché Bastille, an
+  // Not restaurants, but places people go to eat — a street market, an
   // oyster farm. Keeping a questionable one costs a skippable suggestion;
   // deleting a wanted one loses it for good.
   assert.ok(shouldKeepPlace(['market', 'point_of_interest'], 'OPERATIONAL'));
